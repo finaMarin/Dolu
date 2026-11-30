@@ -3,12 +3,12 @@ package com.dolu.family.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "Usuari")
+@Table(name = "Usuario")
 public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_usuari")
+    @Column(name = "id_usuario")
     private Integer idUsuario;
 
     @Column(name = "nombre")
@@ -17,13 +17,13 @@ public class Usuario {
     @Column(name = "email", unique = true)
     private String email;
 
-    @Column(name = "password", nullable = false)
-    private String password;
+    @Column(name = "contrasenya", nullable = false)
+    private String contrasenya;
 
     @Column(name = "xp")
     private Integer xp;
 
-    @Column(name = "nivell")
+    @Column(name = "nivel")
     private Integer nivel;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -59,11 +59,11 @@ public class Usuario {
     }
 
     public String getPassword() {
-        return password;
+        return contrasenya;
     }
 
     public void setPassword(String password) {
-        this.password = password;
+        this.contrasenya = password;
     }
 
     public Integer getXp() {

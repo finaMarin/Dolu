@@ -9,7 +9,7 @@ public class Tarea {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_tasca")
+    @Column(name = "id_tarea")
     private Integer idTarea;
 
     @Column(name = "titulo")

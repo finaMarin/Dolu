@@ -24,11 +24,11 @@ public class AsignacionTarea {
     private LocalDateTime fechaCreada;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_usuari", nullable = false)
+    @JoinColumn(name = "id_usuario", nullable = false)
     private Usuario usuario;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_tasca", nullable = false)
+    @JoinColumn(name = "id_tarea", nullable = false)
     private Tarea tarea;
 
     public Integer getIdAsignacion() {
