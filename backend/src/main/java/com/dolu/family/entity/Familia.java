@@ -14,7 +14,6 @@ public class Familia {
     @Column(name = "nombre")
     private String nombre;
 
-    // Genera los getters y setters desde NetBeans
 
     public Integer getIdFamilia() {
         return idFamilia;
