@@ -12,4 +12,5 @@ public interface RolRepository extends JpaRepository<Rol, Integer> {
     @Query("SELECT r FROM Rol r WHERE r.nombre = :nombre")
     Optional<Rol> buscarPorNombre(@Param("nombre") String nombre);
 
+    
 }
