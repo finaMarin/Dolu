@@ -3,9 +3,10 @@ package com.dolu.family.controller;
 import com.dolu.family.dto.LoginRequest;
 import com.dolu.family.dto.RegisterRequest;
 import com.dolu.family.service.AuthService;
-import org.springframework.http.HttpStatus;
+import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -21,8 +22,9 @@ public class AuthController {
     public ResponseEntity<?> registrar(@RequestBody RegisterRequest request) {
         try {
             return ResponseEntity.ok(authService.registrar(request));
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        } catch (ResponseStatusException e) {
+            return ResponseEntity.status(e.getStatusCode())
+                    .body(Map.of("error", e.getReason() != null ? e.getReason() : "Error en el registro"));
         }
     }
 
@@ -30,8 +32,9 @@ public class AuthController {
     public ResponseEntity<?> iniciarSesion(@RequestBody LoginRequest request) {
         try {
             return ResponseEntity.ok(authService.iniciarSesion(request));
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
+        } catch (ResponseStatusException e) {
+            return ResponseEntity.status(e.getStatusCode())
+                    .body(Map.of("error", e.getReason() != null ? e.getReason() : "Error al iniciar sesión"));
         }
     }
 }
